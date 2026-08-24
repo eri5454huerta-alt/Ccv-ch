@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Batalla de Bots 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="menu" class="screen">
+    <div class="panel">
+      <h1>Batalla de Bots 3D</h1>
+      <p>Versión corregida y más compatible.</p>
+
+
+      <label>Mapa</label>
+      <select id="mapSelect">
+        <option value="forest" selected>Bosque y colinas</option>
+        <option value="mountain">Valle de montaña</option>
+      </select>
+
+      <label>Bots por equipo</label>
+      <select id="botCount">
+        <option value="10">10 vs 10</option>
+        <option value="20">20 vs 20</option>
+        <option value="30" selected>30 vs 30</option>
+      </select>
+
+      <label>Calidad</label>
+      <select id="quality">
+        <option value="low" selected>Baja</option>
+        <option value="medium">Media</option>
+        <option value="high">Alta</option>
+      </select>
+
+      <button id="playBtn">Jugar</button>
+      <button id="arsenalBtn">Arsenal</button>
+      <button id="weaponBtn">Cambiar arma</button>
+
+      <div class="info">
+        Mapa: Bosque y colinas mejorado<br>
+        Armas: AK-47 + lanzacohetes infinito<br>
+        Bots: Más rápidos y letales<br>
+        Vista: Primera persona
+      </div>
+    </div>
+  </div>
+
+  <div id="arsenal" class="screen hidden">
+    <div class="panel">
+      <h2>Arsenal</h2>
+      <p>AK-47 + lanzacohetes. El lanzacohetes tiene munición infinita.</p>
+      <button id="backBtn">Volver</button>
+    </div>
+  </div>
+
+  <div id="game" class="hidden">
+    <div id="renderHost"></div>
+
+    <div id="hud">
+      <span>AZUL <b id="blueScore">0</b></span>
+      <span id="status">Vida 100 · AK-47 · Munición 30</span>
+      <span>ROJO <b id="redScore">0</b></span>
+    </div>
+
+    <div id="crosshair">+</div>
+
+    <div id="help">
+      WASD: mover · E: entrar/salir vehículo · Espacio: saltar · C: agacharse · Mouse: mirar · Clic: disparar · R: recargar · ESC: menú
+    </div>
+
+    <div id="mobileControls">
+      <div id="joystick" aria-label="Joystick de movimiento">
+        <div id="joystickKnob"></div>
+      </div>
+      <div class="actionButtons">
+  <button id="crouchBtn">AGACHAR</button>
+  <button id="jumpBtn">SALTAR</button>
+  <button id="vehicleBtn">USAR VEHÍCULO</button>
+  <button id="aimBtn">APUNTAR</button>
+  <button id="fireBtn">DISPARAR</button>
+</div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
